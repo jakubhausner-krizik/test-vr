@@ -11,7 +11,7 @@
 <body>
   <a-scene>
 
-    <!-- ===== NEMĚNIT: prostředí, světla, hráč, ruce, zaměřovač ===== -->
+    <!-- ===== NEMENIT: prostredi, svetla, hrac, ruce, zamerovac ===== -->
     <a-entity light="type: ambient; intensity: 0.7"></a-entity>
     <a-entity light="type: directional; intensity: 0.8" position="1 3 2"></a-entity>
 
@@ -26,21 +26,51 @@
       <a-entity id="prava-ruka" hand-tracking-grab-controls="hand: right"></a-entity>
     </a-entity>
 
-    <!-- ===== SCÉNA: sem patří objekty aplikace (ukázku nahraďte) ===== -->
+    <!-- ===== SCENA: sem patri objekty aplikace (ukazku nahradte) ===== -->
+    <a-entity kviz-rizeni></a-entity>
+
+    <!-- Trida: obloha, slunce za okny, podlaha, steny -->
     <a-sky color="#a9d8ff"></a-sky>
-    <a-plane rotation="-90 0 0" width="20" height="20" color="#7bb661"></a-plane>
+    <a-sphere position="2 2.2 -9" radius="0.9" color="#ffd84a" material="shader: flat"></a-sphere>
+    <a-plane rotation="-90 0 0" width="8" height="10" color="#b08d6a"></a-plane>
 
-    <!-- Podívej se a štípni prsty (na PC klik myší) -->
-    <a-box class="clickable" zmen-barvu position="0 1.5 -2.5" color="#e74c3c"></a-box>
+    <!-- Zadni stena s dvema okny (x = ±2, vyska 0,9–2,7 m) -->
+    <a-box position="0 0.45 -5" width="8" height="0.9" depth="0.1" color="#f2ead3"></a-box>
+    <a-box position="0 3.1 -5" width="8" height="0.8" depth="0.1" color="#f2ead3"></a-box>
+    <a-box position="-3.4 1.8 -5" width="1.2" height="1.8" depth="0.1" color="#f2ead3"></a-box>
+    <a-box position="0 1.8 -5" width="2.4" height="1.8" depth="0.1" color="#f2ead3"></a-box>
+    <a-box position="3.4 1.8 -5" width="1.2" height="1.8" depth="0.1" color="#f2ead3"></a-box>
+    <a-box position="-4 1.75 0" width="0.1" height="3.5" depth="10" color="#e8dfc6"></a-box>
+    <a-box position="4 1.75 0" width="0.1" height="3.5" depth="10" color="#e8dfc6"></a-box>
 
-    <!-- Stůl s objekty na dosah ruky -->
-    <a-box position="0 0.4 -0.55" width="1" height="0.8" depth="0.4" color="#8d6e63"></a-box>
-    <!-- Chyť rukou -->
-    <a-sphere grabbable zmen-barvu="udalost: uchopeno" position="-0.2 0.9 -0.5" radius="0.07" color="#3498db"></a-sphere>
-    <!-- Dotkni se ukazováčkem -->
-    <a-cylinder dotyk zmen-barvu="udalost: dotyk" position="0.2 0.82 -0.5" radius="0.06" height="0.04" color="#f1c40f"></a-cylinder>
+    <!-- Stul s tlacitky kategorii (dotyk prstem) -->
+    <a-box position="0 0.4 -0.55" width="1.4" height="0.8" depth="0.4" color="#8d6e63"></a-box>
+    <a-cylinder dotyk kviz-tlacitko="akce: zaklad; udalost: dotyk" position="-0.54 0.82 -0.5" radius="0.07" height="0.04" color="#e74c3c"></a-cylinder>
+    <a-cylinder dotyk kviz-tlacitko="akce: async; udalost: dotyk" position="-0.18 0.82 -0.5" radius="0.07" height="0.04" color="#3498db"></a-cylinder>
+    <a-cylinder dotyk kviz-tlacitko="akce: loop; udalost: dotyk" position="0.18 0.82 -0.5" radius="0.07" height="0.04" color="#2ecc71"></a-cylinder>
+    <a-cylinder dotyk kviz-tlacitko="akce: chovani; udalost: dotyk" position="0.54 0.82 -0.5" radius="0.07" height="0.04" color="#f1c40f"></a-cylinder>
+    <a-text value="Zaklad" position="-0.54 0.9 -0.4" rotation="-50 0 0" align="center" width="2" color="#ffffff"></a-text>
+    <a-text value="Async" position="-0.18 0.9 -0.4" rotation="-50 0 0" align="center" width="2" color="#ffffff"></a-text>
+    <a-text value="Loop" position="0.18 0.9 -0.4" rotation="-50 0 0" align="center" width="2" color="#ffffff"></a-text>
+    <a-text value="Chovani" position="0.54 0.9 -0.4" rotation="-50 0 0" align="center" width="2" color="#ffffff"></a-text>
 
-    <a-text value="Ahoj VR!" position="0 2.4 -2.5" align="center" width="4" color="#222"></a-text>
+    <!-- Pocitadlo na stole -->
+    <a-text kviz-pocitadlo value="Spravne: 0 | Spatne: 0" position="0 0.93 -0.7" rotation="-30 0 0" align="center" width="2" color="#ffffff"></a-text>
+
+    <!-- Displej s otazkou (skryty do vyberu kategorie) -->
+    <a-entity kviz-displej visible="false" position="0 1.9 -2.5">
+      <a-box width="3" height="1.6" depth="0.05" color="#1f3a2e"></a-box>
+      <a-text data-text value="" position="0 0.35 0.04" align="center" anchor="center" wrap-count="30" width="2.6" color="#ffffff"></a-text>
+      <a-box data-ukaz class="clickable" kviz-tlacitko="akce: ukaz" position="0 -0.55 0.05" width="1.1" height="0.3" depth="0.05" color="#3498db">
+        <a-text value="Ukazat odpoved" position="0 0 0.04" align="center" width="2" color="#ffffff"></a-text>
+      </a-box>
+      <a-box data-spravne class="clickable" kviz-tlacitko="akce: spravne" visible="false" position="-0.6 -0.55 0.05" width="1" height="0.3" depth="0.05" color="#2ecc71">
+        <a-text value="Spravne" position="0 0 0.04" align="center" width="2" color="#ffffff"></a-text>
+      </a-box>
+      <a-box data-spatne class="clickable" kviz-tlacitko="akce: spatne" visible="false" position="0.6 -0.55 0.05" width="1" height="0.3" depth="0.05" color="#e74c3c">
+        <a-text value="Spatne" position="0 0 0.04" align="center" width="2" color="#ffffff"></a-text>
+      </a-box>
+    </a-entity>
 
   </a-scene>
 </body>
